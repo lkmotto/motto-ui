@@ -5,7 +5,12 @@ import React from "react";
 // Import components
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
-import { Card, CardHeader, CardContent, CardTitle } from "../components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardContent,
+  CardTitle,
+} from "../components/ui/card";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { Separator } from "../components/ui/separator";
@@ -47,7 +52,9 @@ describe("Button component", () => {
   });
 
   it("applies custom className", () => {
-    const { container } = render(<Button className="custom-class">Custom</Button>);
+    const { container } = render(
+      <Button className="custom-class">Custom</Button>,
+    );
     const button = container.querySelector("button");
     expect(button?.className).toContain("custom-class");
   });
@@ -80,7 +87,7 @@ describe("Card component", () => {
           <CardTitle>Test Title</CardTitle>
         </CardHeader>
         <CardContent>Content here</CardContent>
-      </Card>
+      </Card>,
     );
     expect(container.textContent).toContain("Test Title");
     expect(container.textContent).toContain("Content here");
@@ -132,7 +139,9 @@ describe("Pagination components", () => {
             <PaginationPrevious href="#" />
           </PaginationItem>
           <PaginationItem>
-            <PaginationLink href="#" isActive>1</PaginationLink>
+            <PaginationLink href="#" isActive>
+              1
+            </PaginationLink>
           </PaginationItem>
           <PaginationItem>
             <PaginationLink href="#">2</PaginationLink>
@@ -141,7 +150,7 @@ describe("Pagination components", () => {
             <PaginationNext href="#" />
           </PaginationItem>
         </PaginationContent>
-      </Pagination>
+      </Pagination>,
     );
     const links = container.querySelectorAll("a");
     expect(links.length).toBeGreaterThanOrEqual(2);
@@ -149,16 +158,16 @@ describe("Pagination components", () => {
 
   it("PaginationLink with isActive has aria-current", () => {
     const { container } = render(
-      <PaginationLink href="#" isActive>1</PaginationLink>
+      <PaginationLink href="#" isActive>
+        1
+      </PaginationLink>,
     );
     const link = container.querySelector("a");
     expect(link?.getAttribute("aria-current")).toBe("page");
   });
 
   it("PaginationPrevious has aria-label", () => {
-    const { container } = render(
-      <PaginationPrevious href="#" />
-    );
+    const { container } = render(<PaginationPrevious href="#" />);
     const link = container.querySelector("a");
     expect(link?.getAttribute("aria-label")).toBe("Go to previous page");
   });

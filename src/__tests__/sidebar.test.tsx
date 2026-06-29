@@ -18,16 +18,17 @@ import {
 
 // jsdom does not implement window.matchMedia, so provide a stub.
 function createMatchMedia(width: number) {
-  return (query: string): MediaQueryList => ({
-    matches: query.includes(String(width)),
-    media: query,
-    onchange: null,
-    addListener: () => {},
-    removeListener: () => {},
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    dispatchEvent: () => false,
-  }) as MediaQueryList;
+  return (query: string): MediaQueryList =>
+    ({
+      matches: query.includes(String(width)),
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }) as MediaQueryList;
 }
 
 // Pre-define innerWidth so useIsMobile sees a desktop viewport (> 768px).
@@ -68,7 +69,7 @@ describe("SidebarProvider", () => {
     const { container } = render(
       <SidebarProvider>
         <div data-testid="child">Hello</div>
-      </SidebarProvider>
+      </SidebarProvider>,
     );
     expect(container.querySelector('[data-testid="child"]')).not.toBeNull();
   });
@@ -77,7 +78,7 @@ describe("SidebarProvider", () => {
     render(
       <SidebarProvider>
         <SidebarStateReader />
-      </SidebarProvider>
+      </SidebarProvider>,
     );
     // When defaultOpen is true (the default), open should be true.
     expect(screen.getByTestId("open-state").textContent).toBe("true");
@@ -88,7 +89,7 @@ describe("SidebarProvider", () => {
     render(
       <SidebarProvider defaultOpen={false}>
         <SidebarStateReader />
-      </SidebarProvider>
+      </SidebarProvider>,
     );
     expect(screen.getByTestId("open-state").textContent).toBe("false");
     expect(screen.getByTestId("sidebar-state").textContent).toBe("collapsed");
@@ -98,7 +99,7 @@ describe("SidebarProvider", () => {
     render(
       <SidebarProvider open={false}>
         <SidebarStateReader />
-      </SidebarProvider>
+      </SidebarProvider>,
     );
     expect(screen.getByTestId("open-state").textContent).toBe("false");
   });
@@ -107,7 +108,7 @@ describe("SidebarProvider", () => {
     render(
       <SidebarProvider defaultOpen={true}>
         <SidebarStateReader />
-      </SidebarProvider>
+      </SidebarProvider>,
     );
     expect(screen.getByTestId("open-state").textContent).toBe("true");
 
@@ -126,7 +127,7 @@ describe("SidebarProvider", () => {
     render(
       <SidebarProvider open={true} onOpenChange={handleOpenChange}>
         <SidebarStateReader />
-      </SidebarProvider>
+      </SidebarProvider>,
     );
 
     fireEvent.click(screen.getByTestId("toggle-btn"));
@@ -154,7 +155,7 @@ describe("SidebarProvider", () => {
           <SidebarTrigger />
           <p>Content</p>
         </main>
-      </SidebarProvider>
+      </SidebarProvider>,
     );
 
     // SidebarTrigger renders a button
@@ -194,7 +195,7 @@ describe("useSidebar", () => {
     }
 
     expect(() => render(<BadConsumer />)).toThrow(
-      "useSidebar must be used within a SidebarProvider."
+      "useSidebar must be used within a SidebarProvider.",
     );
 
     consoleSpy.mockRestore();
@@ -209,7 +210,7 @@ describe("useSidebar", () => {
     render(
       <SidebarProvider defaultOpen={true}>
         <GoodConsumer />
-      </SidebarProvider>
+      </SidebarProvider>,
     );
 
     expect(screen.getByTestId("open").textContent).toBe("true");
